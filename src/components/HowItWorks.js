@@ -149,7 +149,7 @@ const HowItWorks = () => {
               {/* Technical Details */}
               <div className="space-y-4">
                 <div className="flex items-center space-x-2 text-agri-charcoal">
-                  <steps[activeStep].detailIcon className="w-5 h-5 text-agri-green" />
+                  {React.createElement(steps[activeStep].detailIcon, { className: "w-5 h-5 text-agri-green" })}
                   <span className="font-semibold">Technical Details:</span>
                 </div>
                 
