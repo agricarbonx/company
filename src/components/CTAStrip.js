@@ -5,7 +5,7 @@ import {
   ArrowRightIcon,
   SparklesIcon,
   RocketLaunchIcon,
-  HandshakeIcon
+  HandRaisedIcon
 } from '@heroicons/react/24/outline';
 
 const CTAStrip = () => {
