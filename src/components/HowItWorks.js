@@ -129,7 +129,7 @@ const HowItWorks = () => {
               <div>
                 <div className="flex items-center space-x-4 mb-4">
                   <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${steps[activeStep].color} flex items-center justify-center`}>
-                    <steps[activeStep].icon className="w-8 h-8 text-white" />
+                    {React.createElement(steps[activeStep].icon, { className: "w-8 h-8 text-white" })}
                   </div>
                   <div>
                     <h3 className="heading-md text-agri-charcoal">
