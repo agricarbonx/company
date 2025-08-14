@@ -165,7 +165,7 @@ const UseCases = () => {
               <div>
                 <div className="flex items-center space-x-4 mb-4">
                   <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${personas[activeTab].color} flex items-center justify-center`}>
-                    <personas[activeTab].icon className="w-8 h-8 text-white" />
+                    {React.createElement(personas[activeTab].icon, { className: "w-8 h-8 text-white" })}
                   </div>
                   <div>
                     <h3 className="heading-md text-agri-charcoal">
