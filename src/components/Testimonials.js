@@ -2,11 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { 
-  ChevronLeftIcon, 
-  ChevronRightIcon, 
-  PlayIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
   StarIcon,
-  QuoteIcon
+  ChatBubbleLeftIcon
 } from '@heroicons/react/24/outline';
 
 const Testimonials = () => {
@@ -15,110 +14,132 @@ const Testimonials = () => {
     threshold: 0.1,
   });
 
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
   const testimonials = [
     {
       id: 1,
-      name: 'Maria Rodriguez',
-      role: 'Corn & Soybean Farmer',
-      location: 'Iowa, USA',
-      image: 'https://images.unsplash.com/photo-1623211269755-569fec0536d2',
-      quote: 'AgriCarbonX transformed how I think about my soil. Not only am I earning an additional $45 per acre, but my soil health has never been better. The platform makes it so easy to track my progress.',
+      name: 'Sarah Johnson',
+      role: 'Regenerative Farmer',
+      company: 'Green Valley Farms, Iowa',
+      image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786',
       rating: 5,
-      metric: '$45/acre',
-      metricLabel: 'Additional Revenue',
-      videoThumbnail: true,
+      quote: 'AgriCarbonX transformed our farm operations. We\'ve increased our soil carbon by 15% in just two years and earned $12,000 in additional revenue from carbon credits.',
+      metrics: {
+        carbonIncrease: '15%',
+        revenue: '$12,000',
+        timeframe: '2 years'
+      },
       category: 'farmer'
     },
     {
       id: 2,
-      name: 'David Chen',
-      role: 'Head of Sustainability',
-      location: 'TechCorp Inc.',
-      image: 'https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf',
-      quote: 'The transparency and scientific rigor of AgriCarbonX credits gives our stakeholders complete confidence in our net-zero commitments. Their MRV process is unmatched in the industry.',
+      name: 'Dr. Michael Chen',
+      role: 'Sustainability Director',
+      company: 'TechCorp Industries',
+      image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e',
       rating: 5,
-      metric: '94%',
-      metricLabel: 'Verification Accuracy',
-      videoThumbnail: false,
+      quote: 'The transparency and accuracy of AgriCarbonX\'s carbon credits gave us confidence in our net-zero commitments. Their blockchain verification is game-changing.',
+      metrics: {
+        creditsRetired: '10,000 tCO₂e',
+        accuracy: '94%',
+        verification: 'Blockchain'
+      },
       category: 'corporate'
     },
     {
       id: 3,
-      name: 'Dr. Sarah Williams',
-      role: 'Climate Program Director',
-      location: 'GreenFuture NGO',
-      image: 'https://images.unsplash.com/photo-1692369584496-3216a88f94c1',
-      quote: 'Working with AgriCarbonX has allowed us to scale our soil carbon programs to over 3,000 farmers. Their technology platform makes impact measurement and reporting seamless.',
+      name: 'Maria Rodriguez',
+      role: 'Climate Program Manager',
+      company: 'Global Conservation Alliance',
+      image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80',
       rating: 5,
-      metric: '3,000+',
-      metricLabel: 'Farmers Reached',
-      videoThumbnail: false,
+      quote: 'Working with AgriCarbonX has allowed us to scale our soil carbon projects globally. Their technology makes monitoring and verification seamless across continents.',
+      metrics: {
+        projectsManaged: '50+',
+        countries: '12',
+        hectares: '100,000+'
+      },
       category: 'ngo'
     },
     {
       id: 4,
-      name: 'Prof. Michael Thompson',
+      name: 'Prof. James Wilson',
       role: 'Soil Science Researcher',
-      location: 'University of California',
-      image: 'https://images.unsplash.com/photo-1647268772035-85a4cf15d37a',
-      quote: 'The granular data from AgriCarbonX has enabled breakthrough research in soil carbon dynamics. Their satellite-based approach is revolutionizing how we study soil health at scale.',
+      company: 'Agricultural University',
+      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d',
       rating: 5,
-      metric: '2.4M',
-      metricLabel: 'Data Points Analyzed',
-      videoThumbnail: true,
+      quote: 'The scientific rigor of AgriCarbonX\'s methodology is impressive. Their AI models consistently outperform traditional soil sampling methods.',
+      metrics: {
+        accuracy: '94%',
+        samples: '50,000+',
+        publications: '15'
+      },
       category: 'researcher'
     },
     {
       id: 5,
-      name: 'Carlos Mendez',
-      role: 'Ranch Owner',
-      location: 'São Paulo, Brazil',
-      image: 'https://images.unsplash.com/photo-1720335980168-f60657da3696',
-      quote: 'Implementing regenerative practices with AgriCarbonX guidance increased our soil carbon by 35%. Our cattle are healthier, our land is more resilient, and we\'re earning carbon credits.',
+      name: 'Robert Thompson',
+      role: 'Farm Operations Manager',
+      company: 'Midwest Grain Co-op',
+      image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a',
       rating: 5,
-      metric: '35%',
-      metricLabel: 'SOC Increase',
-      videoThumbnail: false,
-      category: 'rancher'
+      quote: 'Our co-op members have seen remarkable results. The platform is user-friendly and the support team is exceptional. Highly recommend to any farming operation.',
+      metrics: {
+        members: '500+',
+        avgRevenue: '$8,500',
+        satisfaction: '98%'
+      },
+      category: 'farmer'
+    },
+    {
+      id: 6,
+      name: 'Lisa Park',
+      role: 'ESG Investment Director',
+      company: 'Green Capital Partners',
+      image: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f',
+      rating: 5,
+      quote: 'AgriCarbonX provides the transparency and verification our investors demand. Their credits are among the highest quality in the market.',
+      metrics: {
+        investment: '$50M',
+        credits: '500,000 tCO₂e',
+        roi: '12%'
+      },
+      category: 'corporate'
     }
   ];
 
+  // Auto-play functionality
   useEffect(() => {
-    if (!autoPlay) return;
+    if (!isAutoPlaying) return;
 
     const interval = setInterval(() => {
-      setCurrentTestimonial((prev) => 
-        prev === testimonials.length - 1 ? 0 : prev + 1
-      );
-    }, 6000);
+      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+    }, 5000);
 
     return () => clearInterval(interval);
-  }, [autoPlay, testimonials.length]);
+  }, [isAutoPlaying, testimonials.length]);
 
   const nextTestimonial = () => {
-    setAutoPlay(false);
-    setCurrentTestimonial((prev) => 
-      prev === testimonials.length - 1 ? 0 : prev + 1
-    );
+    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+    setIsAutoPlaying(false);
   };
 
   const prevTestimonial = () => {
-    setAutoPlay(false);
-    setCurrentTestimonial((prev) => 
-      prev === 0 ? testimonials.length - 1 : prev - 1
-    );
+    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    setIsAutoPlaying(false);
   };
 
   const goToTestimonial = (index) => {
-    setAutoPlay(false);
-    setCurrentTestimonial(index);
+    setCurrentIndex(index);
+    setIsAutoPlaying(false);
   };
 
+  const currentTestimonial = testimonials[currentIndex];
+
   return (
-    <section ref={ref} className="section-padding bg-white" id="testimonials">
+    <section ref={ref} className="section-padding bg-agri-background overflow-hidden" id="testimonials">
       <div className="container mx-auto">
         {/* Section Header */}
         <motion.div
@@ -131,184 +152,148 @@ const Testimonials = () => {
             What Our Partners Say
           </h2>
           <p className="text-large text-agri-charcoal/70 max-w-2xl mx-auto">
-            Real stories from farmers, corporates, NGOs, and researchers who are transforming agriculture with soil carbon
+            Trusted by farmers, corporations, and researchers worldwide
           </p>
         </motion.div>
 
-        {/* Main Testimonial Display */}
-        <div className="max-w-5xl mx-auto">
-          <div className="relative bg-gradient-to-br from-agri-background to-white rounded-3xl overflow-hidden shadow-2xl border border-gray-100">
-            <AnimatePresence mode="wait">
+        {/* Main Testimonial */}
+        <div className="relative max-w-4xl mx-auto">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentIndex}
+              className="glass bg-white/80 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-xl"
+              initial={{ opacity: 0, x: 100 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -100 }}
+              transition={{ duration: 0.5 }}
+            >
+              {/* Quote Icon */}
               <motion.div
-                key={currentTestimonial}
-                className="grid lg:grid-cols-2"
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -50 }}
-                transition={{ duration: 0.6 }}
+                className="w-16 h-16 bg-agri-green/10 rounded-full flex items-center justify-center mb-8 mx-auto"
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
               >
-                {/* Image Side */}
-                <div className="relative h-64 lg:h-auto">
-                  <img
-                    src={testimonials[currentTestimonial].image}
-                    alt={testimonials[currentTestimonial].name}
-                    className="w-full h-full object-cover"
-                  />
-                  
-                  {/* Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-                  
-                  {/* Video Play Button */}
-                  {testimonials[currentTestimonial].videoThumbnail && (
-                    <motion.button
-                      className="absolute inset-0 flex items-center justify-center group"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:bg-white/30 transition-all duration-300">
-                        <PlayIcon className="w-8 h-8 text-white ml-1" />
-                      </div>
-                    </motion.button>
-                  )}
+                <ChatBubbleLeftIcon className="w-8 h-8 text-agri-green" />
+              </motion.div>
 
-                  {/* Category Badge */}
-                  <div className="absolute top-4 left-4">
-                    <span className={`px-3 py-1 rounded-full text-xs font-semibold text-white ${
-                      testimonials[currentTestimonial].category === 'farmer' ? 'bg-agri-green' :
-                      testimonials[currentTestimonial].category === 'corporate' ? 'bg-blue-600' :
-                      testimonials[currentTestimonial].category === 'ngo' ? 'bg-emerald-600' :
-                      testimonials[currentTestimonial].category === 'researcher' ? 'bg-purple-600' :
-                      'bg-amber-600'
-                    }`}>
-                      {testimonials[currentTestimonial].category.charAt(0).toUpperCase() + 
-                       testimonials[currentTestimonial].category.slice(1)}
-                    </span>
-                  </div>
+              {/* Rating */}
+              <motion.div
+                className="flex justify-center mb-6"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+              >
+                {[...Array(currentTestimonial.rating)].map((_, i) => (
+                  <StarIcon key={i} className="w-6 h-6 text-yellow-400 fill-current" />
+                ))}
+              </motion.div>
 
-                  {/* Metric Badge */}
-                  <div className="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm rounded-lg p-3 text-center">
-                    <div className="text-2xl font-bold text-agri-green">
-                      {testimonials[currentTestimonial].metric}
+              {/* Quote */}
+              <motion.blockquote
+                className="text-xl md:text-2xl text-agri-charcoal leading-relaxed text-center mb-8 font-medium"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.4 }}
+              >
+                "{currentTestimonial.quote}"
+              </motion.blockquote>
+
+              {/* Metrics */}
+              <motion.div
+                className="grid grid-cols-3 gap-6 mb-8 py-6 border-t border-b border-agri-charcoal/10"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.5 }}
+              >
+                {Object.entries(currentTestimonial.metrics).map(([key, value], index) => (
+                  <div key={key} className="text-center">
+                    <div className="text-2xl font-bold text-agri-green mb-1">
+                      {value}
                     </div>
-                    <div className="text-xs text-agri-charcoal/70">
-                      {testimonials[currentTestimonial].metricLabel}
+                    <div className="text-sm text-agri-charcoal/60 capitalize">
+                      {key.replace(/([A-Z])/g, ' $1').trim()}
                     </div>
                   </div>
-                </div>
+                ))}
+              </motion.div>
 
-                {/* Content Side */}
-                <div className="p-8 lg:p-12 flex flex-col justify-center">
-                  {/* Quote Icon */}
-                  <QuoteIcon className="w-12 h-12 text-agri-green/30 mb-6" />
-                  
-                  {/* Stars */}
-                  <div className="flex space-x-1 mb-6">
-                    {[...Array(testimonials[currentTestimonial].rating)].map((_, i) => (
-                      <StarIcon key={i} className="w-5 h-5 text-yellow-400 fill-current" />
-                    ))}
+              {/* Author */}
+              <motion.div
+                className="flex items-center justify-center space-x-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.6 }}
+              >
+                <img
+                  src={currentTestimonial.image}
+                  alt={currentTestimonial.name}
+                  className="w-16 h-16 rounded-full object-cover"
+                />
+                <div className="text-center">
+                  <div className="font-semibold text-agri-charcoal text-lg">
+                    {currentTestimonial.name}
                   </div>
-
-                  {/* Quote */}
-                  <blockquote className="text-xl text-agri-charcoal leading-relaxed mb-8 italic">
-                    "{testimonials[currentTestimonial].quote}"
-                  </blockquote>
-
-                  {/* Author Info */}
-                  <div className="flex items-center space-x-4">
-                    <div className="w-16 h-16 bg-agri-green rounded-full flex items-center justify-center">
-                      <span className="text-white font-bold text-lg">
-                        {testimonials[currentTestimonial].name.split(' ').map(n => n[0]).join('')}
-                      </span>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-agri-charcoal text-lg">
-                        {testimonials[currentTestimonial].name}
-                      </h4>
-                      <p className="text-agri-charcoal/70">
-                        {testimonials[currentTestimonial].role}
-                      </p>
-                      <p className="text-agri-charcoal/60 text-sm">
-                        {testimonials[currentTestimonial].location}
-                      </p>
-                    </div>
+                  <div className="text-agri-green font-medium">
+                    {currentTestimonial.role}
+                  </div>
+                  <div className="text-agri-charcoal/60 text-sm">
+                    {currentTestimonial.company}
                   </div>
                 </div>
               </motion.div>
-            </AnimatePresence>
+            </motion.div>
+          </AnimatePresence>
 
-            {/* Navigation Arrows */}
-            <button
-              onClick={prevTestimonial}
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all duration-300 shadow-lg"
-            >
-              <ChevronLeftIcon className="w-6 h-6 text-agri-charcoal" />
-            </button>
-            
-            <button
-              onClick={nextTestimonial}
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all duration-300 shadow-lg"
-            >
-              <ChevronRightIcon className="w-6 h-6 text-agri-charcoal" />
-            </button>
-          </div>
+          {/* Navigation Arrows */}
+          <button
+            onClick={prevTestimonial}
+            className="absolute left-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white shadow-lg rounded-full flex items-center justify-center hover:bg-agri-green hover:text-white transition-all duration-300 z-10"
+          >
+            <ChevronLeftIcon className="w-6 h-6" />
+          </button>
 
-          {/* Testimonial Indicators */}
-          <div className="flex justify-center mt-8 space-x-3">
-            {testimonials.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => goToTestimonial(index)}
-                className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                  index === currentTestimonial 
-                    ? 'bg-agri-green scale-125' 
-                    : 'bg-gray-300 hover:bg-gray-400'
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Progress Bar */}
-          <div className="mt-4 w-32 h-1 bg-gray-200 rounded-full mx-auto overflow-hidden">
-            <motion.div
-              className="h-full bg-agri-green rounded-full"
-              initial={{ width: 0 }}
-              animate={{ width: '100%' }}
-              transition={{ 
-                duration: autoPlay ? 6 : 0, 
-                ease: 'linear',
-                repeat: autoPlay ? Infinity : 0 
-              }}
-              key={currentTestimonial}
-            />
-          </div>
+          <button
+            onClick={nextTestimonial}
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white shadow-lg rounded-full flex items-center justify-center hover:bg-agri-green hover:text-white transition-all duration-300 z-10"
+          >
+            <ChevronRightIcon className="w-6 h-6" />
+          </button>
         </div>
 
-        {/* Bottom CTA */}
+        {/* Dots Navigation */}
         <motion.div
-          className="text-center mt-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          className="flex justify-center space-x-3 mt-8"
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.8, delay: 0.8 }}
         >
-          <h3 className="text-xl font-semibold text-agri-charcoal mb-4">
-            Ready to join our growing community?
-          </h3>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <motion.button
-              className="px-8 py-3 bg-agri-green text-white rounded-xl font-semibold btn-primary"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Share Your Story
-            </motion.button>
-            <motion.button
-              className="px-8 py-3 border-2 border-agri-green text-agri-green rounded-xl font-semibold hover:bg-agri-green hover:text-white transition-all duration-300"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Watch All Videos
-            </motion.button>
-          </div>
+          {testimonials.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => goToTestimonial(index)}
+              className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                index === currentIndex
+                  ? 'bg-agri-green scale-125'
+                  : 'bg-agri-charcoal/30 hover:bg-agri-charcoal/50'
+              }`}
+            />
+          ))}
+        </motion.div>
+
+        {/* Auto-play indicator */}
+        <motion.div
+          className="text-center mt-4"
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.8, delay: 1 }}
+        >
+          <button
+            onClick={() => setIsAutoPlaying(!isAutoPlaying)}
+            className="text-sm text-agri-charcoal/60 hover:text-agri-charcoal transition-colors duration-300"
+          >
+            {isAutoPlaying ? 'Pause' : 'Play'} Auto-rotation
+          </button>
         </motion.div>
       </div>
     </section>
