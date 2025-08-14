@@ -202,7 +202,7 @@ const HowItWorks = () => {
                   animate={{ y: [0, -10, 0] }}
                   transition={{ duration: 3, repeat: Infinity }}
                 >
-                  <steps[activeStep].detailIcon className="w-6 h-6" />
+                  {React.createElement(steps[activeStep].detailIcon, { className: "w-6 h-6" })}
                 </motion.div>
 
                 {activeStep === 0 && (
