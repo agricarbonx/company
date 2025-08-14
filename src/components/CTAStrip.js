@@ -37,7 +37,7 @@ const CTAStrip = () => {
       title: 'Partner with Us',
       subtitle: 'Strategic Collaboration',
       description: 'Join our ecosystem as a technology partner, research collaborator, or distribution ally.',
-      icon: HandshakeIcon,
+      icon: HandRaisedIcon,
       color: 'from-purple-500 to-purple-600',
       buttonText: 'Explore Partnership',
       benefits: ['Global reach', 'Cutting-edge tech', 'Proven methodology']
