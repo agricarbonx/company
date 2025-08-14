@@ -25,7 +25,7 @@ const HowItWorks = () => {
       subtitle: 'Satellite + AI Intelligence',
       description: 'Our AI models process satellite imagery, weather data, and soil sensors to estimate soil organic carbon (SOC) levels with 94% accuracy.',
       icon: MagnifyingGlassIcon,
-      detailIcon: SatelliteIcon,
+      detailIcon: RadioIcon,
       color: 'from-blue-500 to-blue-600',
       details: [
         'Sentinel-2, Landsat & Planet imagery',
