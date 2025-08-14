@@ -5,7 +5,7 @@ import {
   MagnifyingGlassIcon, 
   ShieldCheckIcon, 
   CurrencyDollarIcon,
-  SatelliteIcon,
+  RadioIcon,
   BeakerIcon,
   WalletIcon
 } from '@heroicons/react/24/outline';
